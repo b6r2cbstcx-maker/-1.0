@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теннисная биомеханика | Проект Дерябкина А.О.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0a0a0a;
+            --secondary-color: #1a1a1a;
+            --accent-color: #2a2a2a;
+            --highlight-color: #ffffff;
+            --gold-accent: #d4af37;
+            --light-bg: #f8f8f8;
+            --card-bg: #ffffff;
+            --text-color: #0a0a0a;
+            --light-text: #5a5a5a;
+            --section-padding: 140px 20px;
+            --border-radius: 24px;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Навигация премиум-класса */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(30px);
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 0 40px;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            margin-right: 12px;
+            color: var(--gold-accent);
+            font-size: 26px;
+        }
+
+        .nav-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-color);
+            transition: var(--transition);
+            padding: 12px;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-toggle:hover {
+            background: rgba(0, 0, 0, 0.08);
+            transform: rotate(90deg);
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(40px);
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transform: translateY(-30px);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            list-style: none;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 20px 30px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 500;
+            transition: var(--transition);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link i {
+            margin-right: 20px;
+            font-size: 24px;
+            width: 30px;
+            text-align: center;
+            color: var(--gold-accent);
+        }
+
+        .nav-link:hover {
+            background-color: rgba(212, 175, 55, 0.05);
+            color: var(--primary-color);
+            transform: translateX(10px);
+        }
+
+        /* Герой-секция с премиальным дизайном */
+        .hero {
+            padding: 200px 20px 140px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.02) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .author-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease-out 0.2s both;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 7vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            animation: fadeInUp 1.2s ease-out 0.4s both;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+        }
+
+        .hero p {
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-weight: 400;
+            position: relative;
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            animation: fadeInUp 1.2s ease-out 0.8s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 18px 36px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn i {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Секции с улучшенной анимацией */
+        section {
+            padding: var(--section-padding);
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 24px;
+            position: relative;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Премиальные карточки */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-accent), #f4d03f, var(--gold-accent));
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+
+        .card-title i {
+            margin-right: 18px;
+            color: var(--gold-accent);
+            font-size: 28px;
+        }
+
+        .card-icon {
+            font-size: 60px;
+            margin-bottom: 30px;
+            color: var(--gold-accent);
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* Сравнение */
+        .comparison {
+            display: flex;
+            gap: 40px;
+            margin: 70px 0;
+            flex-wrap: wrap;
+        }
+
+        .comparison-item {
+            flex: 1;
+            min-width: 320px;
+            padding: 50px 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            background: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .comparison-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .comparison-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .ideal {
+            background: linear-gradient(135deg, #f8f8f8, #f0f0f0);
+        }
+
+        .ideal::before {
+            background: linear-gradient(90deg, var(--gold-accent), #f4d03f);
+        }
+
+        .error {
+            background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
+        }
+
+        .error::before {
+            background: linear-gradient(90deg, #a0a0a0, #c0c0c0);
+        }
+
+        .comparison-value {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 700;
+            margin: 40px 0;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        /* Формулы */
+        .formula {
+            background: linear-gradient(135deg, #f8f8f8, #f0f0f0);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            text-align: center;
+            border-left: 5px solid var(--gold-accent);
+            font-size: 1.4rem;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .formula:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Таблица */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        table:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 25px 30px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.01);
+        }
+
+        /* Галерея изображений */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .gallery-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            height: 280px;
+            background: linear-gradient(135deg, #e8e8e8, #d8d8d8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            font-weight: 500;
+            font-size: 1.2rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .gallery-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .gallery-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-btn:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Рекомендации */
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+
+        .recommendation-card {
+            background-color: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+            border-top: 4px solid var(--gold-accent);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .recommendation-icon {
+            font-size: 60px;
+            margin-bottom: 30px;
+            color: var(--gold-accent);
+            transition: var(--transition);
+        }
+
+        .recommendation-card:hover .recommendation-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Подсветка */
+        .highlight {
+            background: linear-gradient(135deg, #f8f8f8, #f0f0f0);
+            padding: 50px 40px;
+            border-radius: 24px;
+            margin: 60px 0;
+            border-left: 6px solid var(--gold-accent);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        /* Кнопка "Наверх" */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 99;
+            font-size: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            background-color: var(--gold-accent);
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-top: 120px;
+        }
+
+        .footer-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-logo i {
+            margin-right: 12px;
+            color: var(--gold-accent);
+        }
+
+        .footer-text {
+            color: #a0a0a0;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .floating {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        /* Параллакс эффект */
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            transform: translateZ(0);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .nav-container {
+                padding: 0 30px;
+            }
+            
+            .comparison {
+                flex-direction: column;
+            }
+
+            .comparison-item {
+                min-width: 100%;
+            }
+
+            .recommendations {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .nav-container {
+                padding: 0 20px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .section-header {
+                margin-bottom: 70px;
+            }
+
+            .card {
+                padding: 40px 30px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                gap: 25px;
+                flex-direction: column;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .nav-content {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 160px 15px 100px;
+            }
+
+            section {
+                padding: 100px 15px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+            
+            .gallery-item {
+                height: 220px;
+            }
+        }
+
+        /* Дополнительные стили для премиум эффектов */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 6s;
+        }
+
+        /* Специальные эффекты для текста */
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-accent), #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Плавный скроллинг для всех браузеров */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Виджеты */
+        .widget-container {
+            display: flex;
+            gap: 25px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .widget {
+            flex: 1;
+            min-width: 220px;
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .widget:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .widget-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--gold-accent);
+        }
+
+        .mode-toggle {
+            position: fixed;
+            top: 100px;
+            right: 40px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mode-toggle:hover {
+            background: var(--gold-accent);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="nav-container">
+        <div class="nav-content">
+            <a href="#" class="logo">
+                <i class="fas fa-baseball-ball"></i>
+                ТеннисБиомеханика
+            </a>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <ul class="nav-links">
+                <li><a href="#introduction" class="nav-link"><i class="fas fa-home"></i> Введение</a></li>
+                <li><a href="#theory" class="nav-link"><i class="fas fa-book"></i> Теоретические основы</a></li>
+                <li><a href="#analysis" class="nav-link"><i class="fas fa-chart-line"></i> Анализ ударов</a></li>
+                <li><a href="#practical" class="nav-link"><i class="fas fa-calculator"></i> Практическая часть</a></li>
+                <li><a href="#solutions" class="nav-link"><i class="fas fa-lightbulb"></i> Рекомендации</a></li>
+                <li><a href="#conclusion" class="nav-link"><i class="fas fa-flag-checkered"></i> Выводы</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Кнопка переключения режима -->
+    <button class="mode-toggle" id="modeToggle">
+        <i class="fas fa-palette"></i> Сменить тему
+    </button>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="parallax-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="author-badge">Проект ученика 10 класса «А» Дерябкина Аркадия Олеговича</div>
+                <h1>Теннисная <span class="gold-text">биомеханика</span></h1>
+                <p>Исследование физических принципов и биомеханики ключевых ударов в большом теннисе для повышения эффективности игры</p>
+                <div class="hero-buttons">
+                    <a href="#analysis" class="btn"><i class="fas fa-play-circle"></i> Начать изучение</a>
+                    <a href="#gallery" class="btn btn-secondary"><i class="fas fa-images"></i> Галерея</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Виджеты -->
+    <section id="widgets">
+        <div class="container">
+            <div class="widget-container">
+                <div class="widget">
+                    <i class="fas fa-running widget-icon"></i>
+                    <h3>Скорость удара</h3>
+                    <p>До 200 км/ч</p>
+                </div>
+                <div class="widget">
+                    <i class="fas fa-tachometer-alt widget-icon"></i>
+                    <h3>Сила удара</h3>
+                    <p>До 600 Н</p>
+                </div>
+                <div class="widget">
+                    <i class="fas fa-brain widget-icon"></i>
+                    <h3>Мышечные группы</h3>
+                    <p>5 основных</p>
+                </div>
+                <div class="widget">
+                    <i class="fas fa-chart-line widget-icon"></i>
+                    <h3>Эффективность</h3>
+                    <p>+40% с правильной техникой</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Введение -->
+    <section id="introduction" class="visible">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Введение в <span class="gold-text">биомеханику тенниса</span></h2>
+                <p class="section-subtitle">Понимание физических принципов для улучшения техники и силы удара</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-bullseye"></i> Актуальность темы</h3>
+                <p>Большой теннис – это не только искусство тактики, но и наука о движении. Современный теннис характеризуется чрезвычайно высокими скоростями полета мяча, что предъявляет особые требования к физической подготовке и технике игроков. Понимание биомеханики и физики теннисных ударов больше не является роскошью для элитных игроков; это необходимость. Анализ движений с точки зрения физики позволяет не только понять, как выполняются эффективные удары, но и выявить типичные ошибки, разработать методики их исправления и, как следствие, повысить результативность игры.</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-tasks"></i> Задачи проекта</h3>
+                <ol>
+                    <li>Изучить теоретические основы биомеханики и физики, применимые к теннисным ударам.</li>
+                    <li>Подробно описать кинематику и динамику ключевых ударов (подача, форхенд, бэкхенд).</li>
+                    <li>Вывести универсальную физическую формулу для оценки силы удара.</li>
+                    <li>Выявить распространенную проблему, нарушающую биомеханический принцип генерации силы.</li>
+                    <li>Провести сравнительный расчет силы удара при правильной технике и с выявленной ошибкой.</li>
+                    <li>На основе анализа разработать практические рекомендации для теннисистов.</li>
+                </ol>
+            </div>
+
+            <div class="highlight">
+                <h3 class="card-title"><i class="fas fa-hypothesis"></i> Гипотеза</h3>
+                <p>Мы предполагаем, что основной причиной потери силы удара у теннисистов-любителей является нарушение последовательности активации звеньев тела (кинетической цепи), что приводит к неэффективной передаче энергии от ног к ракетке и, как следствие, к резкому снижению импульса силы, сообщаемого мячу.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Теоретические основы -->
+    <section id="theory">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Теоретические основы <span class="gold-text">биомеханики тенниса</span></h2>
+                <p class="section-subtitle">Фундаментальные принципы физики, лежащие в основе эффективных теннисных ударов</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-cogs"></i> Кинематика и динамика теннисного удара</h3>
+                <p>Любой удар в теннисе можно описать с помощью двух разделов механики:</p>
+                <ul>
+                    <li><strong>Кинематика</strong> описывает движение без учёта причин, его вызывающих: траектория ракетки, скорость, ускорение, угол наклона ракетки.</li>
+                    <li><strong>Динамика</strong> изучает причины движения. Здесь ключевую роль играют силы: сила мышечного сокращения, сила упругости при столкновении мяча и струн, сила тяжести.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-atom"></i> Основные физические принципы</h3>
+                
+                <div class="formula">
+                    <strong>Импульс силы (J) и изменение импульса тела:</strong><br>
+                    J = F * Δt = m * Δv
+                </div>
+                <p>Это краеугольный камень понимания удара. Импульс силы равен изменению импульса мяча. Где F – средняя сила удара, Δt – время контакта ракетки с мячом (примерно 0.005-0.007 с), m – масса мяча (≈0.057 кг), Δv – изменение скорости мяча.</p>
+                <p><strong>Вывод:</strong> Чтобы увеличить скорость мяча (Δv), нужно увеличить импульс силы (J). Это можно сделать двумя способами: увеличить силу удара (F) или увеличить время контакта (Δt) за счет работы ног и «провожания» мяча ракеткой.</p>
+                
+                <div class="formula">
+                    <strong>Закон сохранения энергии:</strong><br>
+                    E<sub>к</sub> = (m<sub>р</sub> * v<sub>р</sub>²)/2
+                </div>
+                <p>Энергия не возникает и не исчезает, а переходит из одной формы в другую. При ударе кинетическая энергия движущейся ракетки частично передается мячу, частично тратится на деформацию мяча и ракетки и преобразуется в тепло.</p>
+                
+                <div class="formula">
+                    <strong>Угловой момент (момент импульса):</strong><br>
+                    L = I * ω
+                </div>
+                <p>Почти все удары в теннисе – это вращательные движения. Момент импульса L = I * ω, где I – момент инерции, ω – угловая скорость. Для увеличения ω (скорости замаха) игроки прижимают локти к телу (уменьшают I).</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-link"></i> Биомеханическая цепь</h3>
+                <p>Тело теннисиста – это система сегментов, соединенных суставами, которые приводятся в движение мышечными группами. Энергия генерируется мощными мышцами ног и корпуса и последовательно передается к ракетке. Ключевой принцип – проксимально-дистальная последовательность: инициация движения от проксимальных (ближних к центру тела) сегментов к дистальным (удаленным).</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Мышечная группа</th>
+                            <th>Основная функция в ударе</th>
+                            <th>Вклад в результат</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Мышцы ног и ягодиц (Квадрицепсы, икроножные, ягодичные)</td>
+                            <td>Обеспечивают первоначальный толчок от корта, стабилизацию, подъем тела (на подаче), вращение таза.</td>
+                            <td>Генерация энергии. Создают основной импульс силы. Без их работы удар теряет до 50% мощности.</td>
+                        </tr>
+                        <tr>
+                            <td>Мышцы кора (Прямые и косые мышцы живота, разгибатели спины)</td>
+                            <td>Стабилизация позвоночника, передача энергии от ног к верхней части тела, мощное вращение туловища.</td>
+                            <td>Передача энергии. Являются "мостом". Слабый корпус = разрыв кинетической цепи и потеря всей энергии, генерируемой ногами.</td>
+                        </tr>
+                        <tr>
+                            <td>Мышцы груди и спины (Большая грудная, широчайшая мышца спины, трапециевидная)</td>
+                            <td>Инициируют и ускоряют движение плечевого пояса, участвуют в замахе и выводе ракетки на мяч.</td>
+                            <td>Разгон верхней части тела. Обеспечивают мощное движение плеча вперед.</td>
+                        </tr>
+                        <tr>
+                            <td>Мышцы плечевого пояса (Дельтовидные, вращательная манжета плеча)</td>
+                            <td>Контролируют и стабилизируют плечевой сустав, обеспечивают точную траекторию движения руки.</td>
+                            <td>Стабилизация и точность. Предотвращают травмы и позволяют точно направить усилие.</td>
+                        </tr>
+                        <tr>
+                            <td>Мышцы руки (Трицепс, бицепс, предплечья)</td>
+                            <td>Трицепс разгибает руку в локте на завершающей стадии удара. Бицепс контролирует сгибание на замахе. Мышцы предплечья и кисти обеспечивают «хлест» ракеткой.</td>
+                            <td>Финальное ускорение и контроль. Кистевой момент (snap) добавляет до 10-15% к конечной скорости ракетки и отвечает за придание вращения.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight">
+                    <p><strong>Вывод по разделу:</strong> Каждая мышечная группа выполняет свою уникальную роль в кинетической цепи. Слабость или недостаточная активация любой из них (например, недостаточное вращение корпуса из-за слабых мышц пресса) приводит к разрыву цепи и неэффективной передаче энергии, что напрямую снижает силу удара.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ ударов -->
+    <section id="analysis">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Физический анализ <span class="gold-text">ключевых ударов в теннисе</span></h2>
+                <p class="section-subtitle">Подробный разбор биомеханики и физики основных теннисных ударов</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-baseball-ball"></i> Подача</h3>
+                <p>Это самый сложный и энергоемкий удар.</p>
+                <p><strong>Биомеханика:</strong> Движение включает подброс мяча, сгибание и разгибание коленей (генерация энергии), прогиб туловища (упругая деформация), резкое разгибание туловища с вращением, движение плеча, предплечья и кисти.</p>
+                
+                <div class="formula">
+                    v<sub>мяча</sub> ≈ (1 + e) * v<sub>ракетки</sub> * (m<sub>р</sub> / (m<sub>р</sub> + m<sub>м</sub>)) * cos(α)
+                </div>
+                <p><strong>Физика:</strong> Максимальная скорость головки ракетки достигается в момент контакта с мячом. Кинетическая энергия ракетки (E_к р) передается мячу (E_к м). Часть энергии идет на придание вращения. где e – коэффициент восстановления (упругости) (~0.75-0.85 для тенниса), α – угол между вектором скорости ракетки и нормалью к ее поверхности.</p>
+                <p><strong>Проблема:</strong> «Закрытое» положение туловища при замахе, отсутствие работы ног, бросок мяча без упругого прогиба корпуса. Это разрушает всю кинетическую цепь.</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-running"></i> Форхенд (удар справа)</h3>
+                <p><strong>Биомеханика:</strong> Подготовка -> замах -> шаг вперед (перенос веса) -> вращение таза и плеч -> вынос ракетки на мяч -> сопровождение.</p>
+                
+                <div class="formula">
+                    F<sub>удара</sub> ≈ (m<sub>игрока</sub> * v<sub>шага</sub> + m<sub>ракетки</sub> * v<sub>ракетки</sub>) / Δt
+                </div>
+                <p><strong>Физика:</strong> Перенос веса тела вперед увеличивает массу (m), вовлеченную в удар. Вращение туловища создает большую угловую скорость. Импульс силы от ног и корпуса через руку передается мячу.</p>
+                <p><strong>Проблема:</strong> Удар только рукой без подключения корпуса и ног. Это резко снижает m_игрока в формуле, оставляя только m_ракетки, что катастрофически мало.</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-exchange-alt"></i> Бэкхенд (удар слева)</h3>
+                <p><strong>Одноручный:</strong> Требует большей точности. Меньший момент инерции (I), что позволяет развить бóльшую угловую скорость (ω) при прочих равных. L = I * ω.</p>
+                <p><strong>Двурукий:</strong> Позволяет лучше контролировать ракетку и генерировать силу за счет подключения второй руки (увеличивает массу m в системе). Импульс силы выше.</p>
+                <p><strong>Проблема:</strong> Отсутствие вращения плеч и таза назад при замахе. Удар происходит только за счет рук.</p>
+            </div>
+
+            <div class="highlight">
+                <p><strong>Вывод по главе:</strong> Общая проблема для всех ударов – нарушение работы кинетической цепи, приводящее к неполной передаче энергии от крупных сегментов тела к ракетке. Энергия «затухает» на каком-то из звеньев (чаще всего – отсутствие работы корпуса или ног).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Галерея <span class="gold-text">теннисной биомеханики</span></h2>
+                <p class="section-subtitle">Визуализация ключевых аспектов техники ударов</p>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-item">Биомеханика подачи</div>
+                <div class="gallery-item">Кинетическая цепь удара</div>
+                <div class="gallery-item">Форхенд: правильная техника</div>
+                <div class="gallery-item">Бэкхенд: одноручный и двурукий</div>
+                <div class="gallery-item">Мышечные группы в ударе</div>
+                <div class="gallery-item">Траектория движения ракетки</div>
+            </div>
+
+            <div class="gallery-controls">
+                <button class="gallery-btn" id="prevBtn"><i class="fas fa-chevron-left"></i> Назад</button>
+                <button class="gallery-btn" id="nextBtn">Вперед <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Практическая часть -->
+    <section id="practical">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Практическая часть. <span class="gold-text">Расчет силы удара</span></h2>
+                <p class="section-subtitle">Сравнительный анализ эффективности правильной и неправильной техники удара</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-clipboard-list"></i> Постановка задачи</h3>
+                <p>Рассчитать и сравнить силу удара при подаче для двух случаев:</p>
+                <ol>
+                    <li><strong>Идеальная техника:</strong> Полное использование кинетической цепи (ноги, корпус, рука).</li>
+                    <li><strong>Техника с ошибкой:</strong> Удар только за счет руки и плеча («зажатый» корпус, нет работы ног).</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-database"></i> Исходные данные</h3>
+                <ul>
+                    <li>Масса мяча m_м = 0.057 кг</li>
+                    <li>Время контакта Δt = 0.005 с</li>
+                    <li>Скорость мяча после удара при правильной технике: v_м = 180 км/ч = 50 м/с</li>
+                    <li>Скорость мяча после удара при ошибке: v_м = 130 км/ч = 36.1 м/с</li>
+                    <li>Мяч до удара летит со скоростью v_0 ≈ 0 (подача с места).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-calculator"></i> Методология</h3>
+                <p>Используем формулу импульса силы: F * Δt = m_м * v_м - m_м * v_0</p>
+                <p>Поскольку v_0 ≈ 0, формула упрощается:</p>
+                <div class="formula">
+                    F = (m_м * v_м) / Δt
+                </div>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-item ideal">
+                    <h3>Идеальная техника</h3>
+                    <div class="formula">
+                        F<sub>ideal</sub> = (0.057 кг * 50 м/с) / 0.005 с
+                    </div>
+                    <div class="comparison-value">570 Н</div>
+                    <p>Полное использование кинетической цепи</p>
+                </div>
+                
+                <div class="comparison-item error">
+                    <h3>Техника с ошибкой</h3>
+                    <div class="formula">
+                        F<sub>error</sub> = (0.057 кг * 36.1 м/с) / 0.005 с
+                    </div>
+                    <div class="comparison-value">411.5 Н</div>
+                    <p>Удар только рукой без корпуса и ног</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-chart-bar"></i> Сравнительный анализ</h3>
+                <div class="formula">
+                    ΔF = F<sub>ideal</sub> - F<sub>error</sub> = 570 Н - 411.5 Н = 158.5 Н
+                </div>
+                <p>Сила удара при правильной технике выше на 158.5 Ньютонов, что примерно эквивалентно 16 килограммам силы.</p>
+                <p>Это огромная разница, которая напрямую влияет на скорость мяча и, следовательно, на результативность подачи. Она обусловлена исключительно подключением дополнительных сегментов тела (ног и корпуса) к генерации импульса, что физически эквивалентно увеличению эффективной массы, участвующей в ударе.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Рекомендации -->
+    <section id="solutions">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Решение проблемы и <span class="gold-text">рекомендации</span></h2>
+                <p class="section-subtitle">Практические советы и упражнения для улучшения техники и силы удара</p>
+            </div>
+
+            <div class="card">
+                <p>Для решения выявленной проблемы – низкого КПД кинетической цепи – необходима работа над техникой и специальная физическая подготовка.</p>
+            </div>
+
+            <div class="recommendations">
+                <div class="recommendation-card">
+                    <i class="fas fa-cogs recommendation-icon"></i>
+                    <h3>Технические рекомендации</h3>
+                    <ul>
+                        <li><strong>Осознание цепи:</strong> Мысленно контролировать последовательность: ноги -> таз -> корпус -> плечо -> предплечье -> кисть.</li>
+                        <li><strong>Упражнения «в тени»:</strong> Выполнение ударов без мяча перед зеркалом, концентрируясь на плавности и последовательности включения мышц.</li>
+                        <li><strong>Работа с тренером:</strong> Видеосъемка и анализ своей техники для выявления «разрывов» в цепи.</li>
+                    </ul>
+                </div>
+                
+                <div class="recommendation-card">
+                    <i class="fas fa-dumbbell recommendation-icon"></i>
+                    <h3>Физические упражнения</h3>
+                    <ul>
+                        <li><strong>Упражнения на вращение:</strong> Броски набивного мяча из-за головы с поворотом корпуса.</li>
+                        <li><strong>Развитие взрывной силы ног:</strong> Приседания с выпрыгиванием, выпады.</li>
+                        <li><strong>Развитие мышц кора:</strong> Планка, скручивания, упражнения с медицинским мячом.</li>
+                        <li><strong>Упражнения на скоординированность:</strong> Различные плиометрические упражнения.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Заключение -->
+    <section id="conclusion">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Заключение и <span class="gold-text">выводы</span></h2>
+                <p class="section-subtitle">Итоги исследования и подтверждение гипотезы</p>
+            </div>
+
+            <div class="card">
+                <p>В ходе данного проекта была достигнута поставленная цель: на основе биомеханического и физического анализа была выявлена ключевая проблема, приводящая к потере силы удара в теннисе, и предложены пути ее решения.</p>
+                
+                <ol>
+                    <li>Теоретически и практически было доказано, что теннисный удар – это сложное биомеханическое явление, подчиняющееся фундаментальным законам механики: сохранения импульса и энергии.</li>
+                    <li>Была выведена и применена формула для расчета силы удара F = (m_м * v_м) / Δt, доказавшая свою эффективность для сравнительного анализа.</li>
+                    <li>Главная проблема была идентифицирована как нарушение последовательности работы кинетической цепи, приводящее к низкому КПД передачи энергии.</li>
+                    <li>Путем расчетов было установлено, что потеря силы из-за этой ошибки может достигать ~160 Н, что является критическим показателем для конкурентоспособности игрока.</li>
+                    <li>В качестве решения был предложен комплекс технических и физических мер, направленных на осознание и тренировку последовательной работы всех звеньев тела – от ног до кисти.</li>
+                </ol>
+                
+                <div class="highlight">
+                    <p><strong>Таким образом, гипотеза проекта подтвердилась полностью.</strong> Максимальная сила удара достигается не за счет напряжения отдельных мышц руки, а благодаря координированной и последовательной работе всего тела, что является прямым следствием законов физики.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-baseball-ball"></i>
+                    ТеннисБиомеханика
+                </div>
+                <p class="footer-text">Исследовательский проект по биомеханике и физике теннисных ударов</p>
+                <p class="footer-text">Выполнил: Дерябкин Аркадий Олегович, 10 класс «А»</p>
+                <div class="footer-links">
+                    <a href="#introduction" class="footer-link">Введение</a>
+                    <a href="#theory" class="footer-link">Теория</a>
+                    <a href="#analysis" class="footer-link">Анализ</a>
+                    <a href="#practical" class="footer-link">Практика</a>
+                    <a href="#solutions" class="footer-link">Рекомендации</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка "Наверх" -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            const backToTopBtn = document.getElementById('backToTop');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const modeToggle = document.getElementById('modeToggle');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            let currentGalleryIndex = 0;
+            
+            // Переключение навигационного меню
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                navToggle.innerHTML = navMenu.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Закрытие меню при клике на ссылку
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Кнопка "Наверх"
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Анимация появления секций при прокролле
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Переключение темы
+            modeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                if (document.body.classList.contains('dark-mode')) {
+                    modeToggle.innerHTML = '<i class="fas fa-sun"></i> Светлая тема';
+                    document.documentElement.style.setProperty('--primary-color', '#0a0a0a');
+                    document.documentElement.style.setProperty('--secondary-color', '#1a1a1a');
+                    document.documentElement.style.setProperty('--accent-color', '#2a2a2a');
+                    document.documentElement.style.setProperty('--light-bg', '#0a0a0a');
+                    document.documentElement.style.setProperty('--card-bg', '#1a1a1a');
+                    document.documentElement.style.setProperty('--text-color', '#f0f0f0');
+                    document.documentElement.style.setProperty('--light-text', '#a0a0a0');
+                } else {
+                    modeToggle.innerHTML = '<i class="fas fa-palette"></i> Сменить тему';
+                    document.documentElement.style.setProperty('--primary-color', '#0a0a0a');
+                    document.documentElement.style.setProperty('--secondary-color', '#1a1a1a');
+                    document.documentElement.style.setProperty('--accent-color', '#2a2a2a');
+                    document.documentElement.style.setProperty('--light-bg', '#f8f8f8');
+                    document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                    document.documentElement.style.setProperty('--text-color', '#0a0a0a');
+                    document.documentElement.style.setProperty('--light-text', '#5a5a5a');
+                }
+            });
+            
+            // Галерея - навигация
+            function updateGallery() {
+                galleryItems.forEach((item, index) => {
+                    if (index === currentGalleryIndex) {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                        item.style.zIndex = '10';
+                    } else {
+                        item.style.opacity = '0.7';
+                        item.style.transform = 'scale(0.95)';
+                        item.style.zIndex = '1';
+                    }
+                });
+            }
+            
+            prevBtn.addEventListener('click', function() {
+                currentGalleryIndex = (currentGalleryIndex > 0) ? currentGalleryIndex - 1 : galleryItems.length - 1;
+                updateGallery();
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                currentGalleryIndex = (currentGalleryIndex < galleryItems.length - 1) ? currentGalleryIndex + 1 : 0;
+                updateGallery();
+            });
+            
+            // Инициализация галереи
+            updateGallery();
+            
+            // Плавный скролл для всех внутренних ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const offsetTop = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Параллакс эффект
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.parallax-bg, .floating-element');
+                
+                parallaxElements.forEach(function(el, index) {
+                    const speed = 0.5 + (index * 0.1);
+                    const yPos = -(scrolled * speed);
+                    el.style.transform = `translateY(${yPos}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
